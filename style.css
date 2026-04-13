@@ -1,0 +1,75 @@
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #0056b3; 
+    min-height: 100vh;
+}
+
+.navbar {
+    background: #fff;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.logo { font-size: 1.8rem; font-weight: bold; color: #0056b3; }
+.logo span { color: #00a8ff; }
+
+.search-group { display: flex; gap: 10px; }
+.search-group input {
+    padding: 10px 20px; border-radius: 25px; border: 1px solid #ddd; width: 300px; outline: none;
+}
+
+.search-group button {
+    background: #0056b3; color: #fff; border: none; padding: 10px 20px; border-radius: 25px; cursor: pointer;
+}
+
+.btn-fav-open {
+    background: #e7f3ff; color: #0056b3; border: 1px solid #0056b3; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: bold;
+}
+
+.container { padding: 40px 5%; }
+
+.movie-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px;
+}
+
+/* Card do Filme */
+.movie-card {
+    background: #fff; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+.movie-card:hover { transform: translateY(-5px); }
+
+.movie-card img { width: 100%; height: 350px; object-fit: cover; }
+
+.info { padding: 20px; color: #333; }
+.info h3 { color: #0056b3; margin-bottom: 10px; }
+.info p { font-size: 0.9rem; margin-bottom: 5px; line-height: 1.4; }
+.info .synopsis { font-style: italic; color: #666; margin-top: 10px; }
+
+.btn-add-fav {
+    width: 100%; padding: 10px; background: #00a8ff; color: #fff; border: none; cursor: pointer; font-weight: bold;
+}
+
+/* Sidebar e Modal */
+.sidebar {
+    position: fixed; right: -400px; top: 0; width: 350px; height: 100%; background: #fff;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.3); transition: 0.4s; z-index: 1000; padding: 20px;
+}
+.sidebar.active { right: 0; }
+
+.modal {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7); z-index: 2000; justify-content: center; align-items: center;
+}
+.modal-content { background: #fff; padding: 30px; border-radius: 15px; width: 400px; display: flex; flex-direction: column; gap: 15px; }
+
+.btn-save { background: #28a745; color: #fff; border: none; padding: 10px; border-radius: 5px; cursor: pointer; }
+.btn-cancel { background: #dc3545; color: #fff; border: none; padding: 10px; border-radius: 5px; cursor: pointer; }

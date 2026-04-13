@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineBlue | Buscador de Filmes</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Cine<span>Blue</span></div>
+        <div class="search-group">
+            <input type="text" id="movie-input" placeholder="Digite o nome do filme...">
+            <button id="search-btn" type="button"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+        <button class="btn-fav-open" onclick="toggleSidebar()">
+            <i class="fa-solid fa-heart"></i> Favoritos
+        </button>
+    </nav>
+
+    <main class="container">
+        <div id="movie-grid" class="movie-grid"></div>
+    </main>
+
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h2>Meus Favoritos</h2>
+            <button onclick="toggleSidebar()">&times;</button>
+        </div>
+        <div id="fav-list"></div>
+    </aside>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h3>Avaliar Filme</h3>
+            <p id="modal-title"></p>
+            <input type="number" id="rating" placeholder="Nota (0-10)" min="0" max="10">
+            <textarea id="review" placeholder="Escreva uma breve resenha..."></textarea>
+            <div class="modal-btns">
+                <button onclick="salvarNosFavoritos()" class="btn-save">Salvar</button>
+                <button onclick="fecharModal()" class="btn-cancel">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
